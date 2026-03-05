@@ -49,3 +49,10 @@ Thumbs.db
 # TypeScript Cache
 # -----------------------------
 *.tsbuildinfo
+
+# -----------------------------
+# Sensitive config files
+# -----------------------------
+src/db/
+*.env
+.env*

@@ -1,16 +1,14 @@
-export const filterPassedStudents = (students: any[]) => {
-  return students.filter(student => student.grade >= 50);
+import pool from "../db/postgres";
+export const getStudents = async () => {
+  const result = await pool.query("SELECT * FROM students");
+  return result.rows;
 };
 
-export const getStudentNames = (students: any[]) => {
-  return students.map(student => student.name);
-};
+export const createStudent = async (name: string, email: string) => {
+  const result = await pool.query(
+    "INSERT INTO students (name, email) VALUES ($1, $2) RETURNING *",
+    [name, email],
+  );
 
-export const sortStudentsByGrade = (students: any[]) => {
-  return [...students].sort((a, b) => a.grade - b.grade);
-};
-
-export const getAverageAge = (students: any[]) => {
-  const totalAge = students.reduce((sum, student) => sum + student.age, 0);
-  return totalAge / students.length;
+  return result.rows[0];
 };

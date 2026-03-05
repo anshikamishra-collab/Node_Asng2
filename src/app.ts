@@ -1,5 +1,6 @@
 import express from "express";
 import orderRoutes from "./routes/orderRoutes";
+import studentRoutes from "./routes/studentRoutes";
 
 const app = express();
 
@@ -7,7 +8,8 @@ const app = express();
 app.use(express.json());
 
 // Routes
-app.use("/api", orderRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/students", studentRoutes);
 
 // Server
 app.listen(3000, () => {

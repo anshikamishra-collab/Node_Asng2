@@ -1,28 +1,15 @@
 import { Request, Response } from "express";
-import {
-  filterPassedStudents,
-  getStudentNames,
-  sortStudentsByGrade,
-  getAverageAge,
-} from "../services/studentService";
+import { getStudents, createStudent } from "../services/studentService";
 
-export const handleStudents = (req: Request, res: Response) => {
-  try {
-    const students = req.body.students;
+export const fetchStudents = async (req: Request, res: Response) => {
+  const students = await getStudents();
+  res.json(students);
+};
 
-    if (!students || !Array.isArray(students)) {
-      return res.status(400).json({ message: "Invalid students array" });
-    }
+export const addStudent = async (req: Request, res: Response) => {
+  const { name, email } = req.body;
 
-    const result = {
-      passedStudents: filterPassedStudents(students),
-      studentNames: getStudentNames(students),
-      sortedByGrade: sortStudentsByGrade(students),
-      averageAge: getAverageAge(students),
-    };
+  const student = await createStudent(name, email);
 
-    res.status(200).json(result);
-  } catch (error) {
-    res.status(500).json({ message: "Server error" });
-  }
+  res.json(student);
 };
